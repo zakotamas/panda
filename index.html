@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arany Sárkány – Kínai étterem</title>
+<meta name="description" content="Autentikus kínai ételek, kézzel gyúrt tészták és gőzgombóc.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Háttérmotívumok: felhők, hullámok, sárkány, koi -->
+<div class="bg" aria-hidden="true">
+  <div class="cloud c1">☁️</div><div class="cloud c2">☁️</div><div class="cloud c3">☁️</div>
+  <div class="dragon">🐉</div>
+  <svg class="koi k1" viewBox="0 0 120 50"><path d="M5 25 Q30 5 70 22 Q95 28 115 10 Q108 25 115 40 Q95 22 70 28 Q30 45 5 25Z" fill="#ff7a3d"/><circle cx="14" cy="23" r="2" fill="#fff"/></svg>
+  <svg class="koi k2" viewBox="0 0 120 50"><path d="M5 25 Q30 5 70 22 Q95 28 115 10 Q108 25 115 40 Q95 22 70 28 Q30 45 5 25Z" fill="#f5f0e6"/><circle cx="14" cy="23" r="2" fill="#222"/></svg>
+  <svg class="waves" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0 60 Q150 20 300 60 T600 60 T900 60 T1200 60 V120 H0Z" fill="#c8102e"/></svg>
+</div>
+<div id="spice-layer" aria-hidden="true"></div>
+
+<header class="header">
+  <div class="lanterns" aria-hidden="true">
+    <span class="lantern" style="--d:0s;left:6%">🏮</span>
+    <span class="lantern" style="--d:1.2s;left:30%">🏮</span>
+    <span class="lantern" style="--d:2.1s;left:66%">🏮</span>
+    <span class="lantern" style="--d:.6s;left:90%">🏮</span>
+  </div>
+  <a class="logo" href="#home">金龍 <small>Arany Sárkány</small></a>
+  <button class="burger" aria-label="Menü" aria-expanded="false">☰</button>
+  <nav class="nav">
+    <a href="#etlap" class="spark">Étlap</a>
+    <a href="#kategoriak" class="spark">Kategóriák</a>
+    <a href="#ajanlat" class="spark">Ajánlat</a>
+    <a href="#kapcsolat" class="spark">Kapcsolat</a>
+  </nav>
+</header>
+
+<main>
+  <section id="home" class="hero">
+    <div class="hero-text">
+      <p class="eyebrow">Autentikus ízek · 1998 óta</p>
+      <h1>Ahol a tűz és a gőz<br>ízzé válik</h1>
+      <p>Kézzel gyúrt tészták, frissen hajtogatott gőzgombóc, wokban sütve, percek alatt az asztalodra.</p>
+      <div class="cta">
+        <a href="#etlap" class="btn spark">Étlap megtekintése</a>
+        <a href="tel:+3612345678" class="btn ghost">Asztalfoglalás</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="flames" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="bowl-wrap">
+        <div class="steam" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <img class="bowl" src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=700&q=80" alt="Gőzölgő ramen tál" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'fb',textContent:'🍜'}))">
+      </div>
+    </div>
+  </section>
+
+  <section id="kategoriak" class="section">
+    <h2>Kategóriák</h2>
+    <div class="cats">
+      <button class="cat" data-cat="soup" aria-label="Levesek">
+        <div class="art soup"><span class="bowl-e">🍲</span><span class="lid"></span><span class="mini-steam">♨</span></div>
+        <h3>Levesek</h3><p>Koppints a fedőre</p>
+      </button>
+      <button class="cat" data-cat="noodle" aria-label="Tészták">
+        <div class="art noodle"><span class="chop"></span><span class="noo">🍜</span></div>
+        <h3>Tészták</h3><p>Pálcikával emelve</p>
+      </button>
+      <button class="cat" data-cat="dessert" aria-label="Desszertek">
+        <div class="art dessert"><span class="half l">🥠</span><span class="half r">🥠</span><span class="slip" data-t="Sok szerencse!">Sok szerencse!</span></div>
+        <h3>Desszertek</h3><p>Törd szét a kekszet</p>
+      </button>
+    </div>
+  </section>
+
+  <section id="etlap" class="section">
+    <h2>Étlap</h2>
+    <div class="menu">
+      <article class="dish">
+        <i class="stick s1"></i><i class="stick s2"></i>
+        <img loading="lazy" src="https://images.unsplash.com/photo-1496116218417-1a781b1c416c?w=500&q=80" alt="Gőzgombóc" onerror="this.style.display='none'">
+        <div class="info"><h3>Gőzgombóc</h3><p>Sertés, gyömbér, újhagyma</p><b>2 490 Ft</b></div>
+      </article>
+      <article class="dish">
+        <i class="stick s1"></i><i class="stick s2"></i>
+        <img loading="lazy" src="https://images.unsplash.com/photo-1563245372-f21724e3856d?w=500&q=80" alt="Wok tészta" onerror="this.style.display='none'">
+        <div class="info"><h3>Wok tészta</h3><p>Csirke, zöldség, szójaszósz</p><b>3 190 Ft</b></div>
+      </article>
+      <article class="dish">
+        <i class="stick s1"></i><i class="stick s2"></i>
+        <img loading="lazy" src="https://images.unsplash.com/photo-1525755662778-989d0524087e?w=500&q=80" alt="Pekingi kacsa" onerror="this.style.display='none'">
+        <div class="info"><h3>Pekingi kacsa</h3><p>Ropogós bőr, palacsinta, hoisin</p><b>5 990 Ft</b></div>
+      </article>
+      <article class="dish">
+        <i class="stick s1"></i><i class="stick s2"></i>
+        <img loading="lazy" src="https://images.unsplash.com/photo-1582878826629-29b7ad1cdc43?w=500&q=80" alt="Mapo tofu" onerror="this.style.display='none'">
+        <div class="info"><h3>Mapo tofu 🌶</h3><p>Szecsuáni bors, chili, tofu</p><b>2 990 Ft</b></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="ajanlat" class="section offer">
+    <h2>Meglepetés neked</h2>
+    <p>Kattints a borítékra!</p>
+    <button class="hongbao" aria-label="Piros boríték megnyitása">
+      <span class="coupon"><b>-15%</b><small>Kód: SARKANY15</small></span>
+      <span class="env"><span class="flap"></span><span class="seal">福</span></span>
+    </button>
+  </section>
+</main>
+
+<footer id="kapcsolat" class="footer">
+  <svg class="koi k3" viewBox="0 0 120 50" aria-hidden="true"><path d="M5 25 Q30 5 70 22 Q95 28 115 10 Q108 25 115 40 Q95 22 70 28 Q30 45 5 25Z" fill="#ff7a3d"/></svg>
+  <h2>Kapcsolat</h2>
+  <p>1051 Budapest, Példa utca 8. · +36 1 234 5678</p>
+  <p>Nyitva: H–V 11:00–22:00</p>
+  <small>© 2026 Arany Sárkány</small>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
