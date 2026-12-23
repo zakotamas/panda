@@ -1,4 +1,4 @@
-:root{--red:#c8102e;--gold:#d4a017;--ink:#2a1a14;--cream:#fff8ec;--r:18px}
+:root{--red:#c8102e;--green:#1f5c3a;--gold:#e8b83a;--ink:#141a16;--cream:#f4f8f0;--r:18px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:Inter,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;overflow-x:hidden}
@@ -9,20 +9,17 @@ img{max-width:100%;display:block}
 
 /* Háttér */
 .bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.cloud{position:absolute;font-size:80px;opacity:.07;animation:drift 90s linear infinite}
-.c1{top:12%;left:-10%}.c2{top:42%;left:-20%;animation-duration:130s;font-size:120px}.c3{top:70%;left:-15%;animation-duration:110s}
-@keyframes drift{to{transform:translateX(130vw)}}
-.dragon{position:absolute;right:4%;top:20%;font-size:170px;opacity:.05;animation:float 14s ease-in-out infinite}
-.waves{position:absolute;bottom:0;left:0;width:200%;height:90px;opacity:.07;animation:wave 30s linear infinite}
-@keyframes wave{to{transform:translateX(-50%)}}
-.koi{position:absolute;width:90px;opacity:.14;animation:swim 45s linear infinite}
-.k1{top:30%;left:-120px}.k2{top:58%;left:-120px;animation-duration:60s;animation-delay:-20s;width:70px}
-@keyframes swim{0%{transform:translateX(0) translateY(0)}25%{transform:translateX(30vw) translateY(25px)}50%{transform:translateX(65vw) translateY(-15px)}100%{transform:translateX(125vw) translateY(10px)}}
+.bamboo{position:absolute;top:0;bottom:0;width:16px;opacity:.13;border-radius:8px;background:repeating-linear-gradient(#3f8f4f 0 90px,#1f5c3a 90px 96px)}
+.b1{left:2%}.b2{left:5%;width:10px}.b3{right:3%}
+.leaf{position:absolute;left:-60px;top:25%;font-size:30px;opacity:.3;animation:drift 40s linear infinite}
+.f2{top:55%;animation-duration:55s;animation-delay:-20s}.f3{top:80%;animation-duration:70s;animation-delay:-40s}
+@keyframes drift{to{transform:translate(115vw,80px) rotate(360deg)}}
+.bigpanda{position:absolute;right:4%;top:20%;font-size:170px;opacity:.06;animation:float 14s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-25px)}}
 main,.header,.footer{position:relative;z-index:1}
 
 /* Fejléc + lampionok */
-.header{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:rgba(200,16,46,.95);backdrop-filter:blur(8px);color:#fff}
+.header{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:rgba(31,92,58,.96);backdrop-filter:blur(8px);color:#fff}
 .logo{color:var(--gold);font-size:1.5rem;text-decoration:none;font-weight:700}
 .logo small{color:#fff;font-size:.8rem;margin-left:6px;font-family:Inter}
 .lanterns{position:absolute;inset:0;pointer-events:none}
@@ -36,7 +33,7 @@ main,.header,.footer{position:relative;z-index:1}
 
 /* Hero */
 .hero{min-height:88vh;display:grid;grid-template-columns:1.1fr 1fr;gap:30px;align-items:center;padding:80px 6vw 40px;position:relative;z-index:1;max-width:1300px;margin:auto}
-.eyebrow{color:var(--gold);font-weight:600;letter-spacing:.15em;text-transform:uppercase;font-size:.8rem}
+.eyebrow{color:var(--green);font-weight:600;letter-spacing:.15em;text-transform:uppercase;font-size:.8rem}
 .hero h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.15;margin:10px 0 16px}
 .hero p{max-width:480px}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
@@ -102,7 +99,7 @@ main,.header,.footer{position:relative;z-index:1}
 .flap{position:absolute;top:0;left:0;right:0;height:90px;background:#b50e28;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s;z-index:3}
 .seal{position:absolute;top:56px;left:calc(50% - 22px);width:44px;height:44px;border-radius:50%;background:var(--gold);color:var(--red);font:700 1.4rem 'Noto Serif SC';display:grid;place-items:center;z-index:4;transition:opacity .3s}
 .coupon{position:absolute;left:14px;right:14px;top:70px;height:140px;background:#fff;border:3px solid var(--gold);border-radius:10px;display:grid;place-content:center;z-index:1;transition:transform .9s .3s;color:var(--red)}
-.coupon b{font-size:2.6rem}
+.coupon b{font-size:1.5rem;line-height:1.2}
 .hongbao.open .flap{transform:rotateX(180deg);z-index:1}
 .hongbao.open .seal{opacity:0}
 .hongbao.open .coupon{transform:translateY(-80px);z-index:3}
@@ -110,8 +107,6 @@ main,.header,.footer{position:relative;z-index:1}
 /* Lábléc */
 .footer{background:var(--ink);color:#fff;text-align:center;padding:60px 20px 30px;overflow:hidden}
 .footer h2{color:var(--gold)}
-.k3{position:absolute;width:80px;bottom:16px;left:-100px;opacity:.35;animation:swim 50s linear infinite}
-
 /* Szikra + fűszer */
 .sp{position:fixed;width:6px;height:6px;border-radius:50%;pointer-events:none;z-index:999;animation:spk .7s ease-out forwards}
 @keyframes spk{to{transform:translate(var(--x),var(--y)) scale(0);opacity:0}}
@@ -119,13 +114,42 @@ main,.header,.footer{position:relative;z-index:1}
 .spice{position:absolute;top:-20px;animation:fall linear forwards;opacity:.8}
 @keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--rot))}}
 
+/* Panda (tiszta CSS) */
+.panda{display:block;width:110px;height:96px;background:#fff;border:3px solid var(--ink);border-radius:50%;position:relative;isolation:isolate}
+.panda::before,.panda::after{content:"";position:absolute;top:-8px;width:36px;height:36px;border-radius:50%;background:var(--ink);z-index:-1}
+.panda::before{left:-4px}.panda::after{right:-4px}
+.panda i,.panda i::before,.panda i::after{position:absolute;content:""}
+.panda i{left:46px;top:57px;width:14px;height:10px;border-radius:50%;background:var(--ink)}
+.panda i::before,.panda i::after{top:-28px;width:26px;height:32px;border-radius:50%;background:radial-gradient(circle,#fff 0 4px,var(--ink) 5px)}
+.panda i::before{left:-27px;rotate:35deg}.panda i::after{left:15px;rotate:-35deg}
+.bowl-wrap>.panda{position:absolute;top:-52px;left:calc(50% - 55px);z-index:-1}
+
+/* Játék + kupon */
+.tiers{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 24px;margin:16px 0}
+.tiers b{color:var(--green)}
+.game{max-width:420px;margin:auto}
+.hud{display:flex;justify-content:space-between;font-size:1.1rem}
+.field{position:relative;height:300px;background:#dcefd6;border:3px solid var(--green);border-radius:var(--r);overflow:hidden;touch-action:manipulation;user-select:none}
+.field .panda{position:absolute;bottom:-10px;left:calc(50% - 55px);transition:scale .15s}
+.field .panda.eat{scale:1.18}
+.food{position:absolute;width:64px;height:64px;border:0;border-radius:50%;background:#fff;font-size:34px;cursor:pointer;z-index:2}
+.start{position:absolute;top:35%;left:50%;translate:-50% 0;border:0;cursor:pointer;white-space:nowrap;font:600 1rem Inter,sans-serif}
+[hidden]{display:none!important}
+#msg{min-height:1.6em;margin-top:12px;font-weight:600}
+#ticket{max-width:420px;margin:12px auto;padding:20px;background:#fff;border:3px dashed var(--green);border-radius:var(--r)}
+#ticket .code{font-size:1.6rem;font-weight:700;letter-spacing:.08em}
+#ticket .btn{border:0;cursor:pointer;margin-top:12px;font-family:inherit}
+#ticket .btn:disabled{background:#777;box-shadow:none}
+.fb-link{margin-top:20px}.fb-link a{color:var(--green);font-weight:600}
+.hongbao.locked{filter:saturate(.45);cursor:not-allowed}
+
 /* Mobil */
 @media(max-width:800px){
   .burger{display:block}
-  .nav{position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--red);padding:10px 20px;display:none}
+  .nav{position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--green);padding:10px 20px;display:none}
   .nav.show{display:flex}
   .hero{grid-template-columns:1fr;text-align:center;padding-top:60px}
   .hero p{margin:auto}.cta{justify-content:center}
-  .dragon{font-size:100px}
+  .bigpanda{font-size:100px}.bamboo{opacity:.07}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

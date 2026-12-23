@@ -26,12 +26,100 @@ $$('.spark').forEach(el => el.addEventListener('click', e => sparks(e.clientX, e
 // Kategória "megnyíló étel"
 $$('.cat').forEach(c => c.addEventListener('click', () => c.classList.toggle('open')));
 
-// Hongbao
-const hb = $('.hongbao');
-hb.addEventListener('click', e => {
-  hb.classList.toggle('open');
-  if (hb.classList.contains('open')) sparks(e.clientX, e.clientY);
+// Panda-etetős játék + hongbao kupon
+const hb = $('.hongbao'), field = $('.field'), food = $('.food'), start = $('.start');
+const msg = $('#msg'), ticket = $('#ticket'), redeem = $('.redeem'), KEY = 'pandaKupon';
+let score = 0, left = 0, timer, coupon = null;
+
+const today = () => new Date().toLocaleDateString('hu-HU');
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(coupon)); } catch {} };
+
+function move() {
+  food.style.left = Math.random() * (field.clientWidth - 64) + 'px';
+  food.style.top = Math.random() * (field.clientHeight - 170) + 'px';
+}
+
+function showCoupon() {
+  $('.coupon b').textContent = coupon.short;
+  $('.coupon small').textContent = coupon.code;
+  hb.classList.remove('locked');
+  hb.classList.add('open');
+  hb.setAttribute('aria-label', 'Nyitott boríték: ' + coupon.prize);
+  $('.seal').textContent = '福';
+  ticket.hidden = false;
+  $('.code').textContent = coupon.code;
+  $('.valid').textContent = `${coupon.prize}. Érvényes: ${coupon.until}-ig.`;
+  redeem.disabled = coupon.used;
+  redeem.textContent = coupon.used ? 'Beváltva ✓' : 'Beváltás (pincér nyomja meg)';
+  $('.game').hidden = true;
+}
+
+function finish() {
+  clearInterval(timer);
+  food.hidden = true;
+  start.hidden = false;
+  start.textContent = 'Újra próbálom';
+  if (score < 5) {
+    msg.textContent = `${score} bambusz. A panda még éhes, legalább 5 kell!`;
+    return;
+  }
+  const [short, prize] = score >= 15 ? ['-15%', '15% kedvezmény']
+    : score >= 10 ? ['Ingyen tea', 'Ajándék jázmin tea']
+    : ['Ajándék süti', 'Ajándék szerencsesüti'];
+  const until = new Date(Date.now() + 14 * 864e5).toLocaleDateString('hu-HU');
+  const code = 'PANDA-' + Math.random().toString(36).slice(2, 7).toUpperCase();
+  coupon = { short, prize, until, code, day: today(), ends: Date.now() + 14 * 864e5, used: false };
+  save();
+  msg.textContent = `${score} bambusz, a panda jóllakott! Megnyílt a boríték.`;
+  showCoupon();
+  const r = hb.getBoundingClientRect();
+  sparks(r.left + r.width / 2, r.top + r.height / 2);
+}
+
+start.addEventListener('click', () => {
+  score = 0; left = 15;
+  $('#score').textContent = 0;
+  $('#time').textContent = left;
+  msg.textContent = '';
+  start.hidden = true;
+  food.hidden = false;
+  move();
+  timer = setInterval(() => {
+    $('#time').textContent = --left;
+    if (left <= 0) finish(); else if (left % 2 === 0) move();
+  }, 1000);
 });
+
+food.addEventListener('click', () => {
+  $('#score').textContent = ++score;
+  const p = $('.field .panda');
+  p.classList.add('eat');
+  setTimeout(() => p.classList.remove('eat'), 150);
+  move();
+});
+
+hb.addEventListener('click', () => {
+  if (!coupon) msg.textContent = 'Zárva! Előbb etesd meg a pandát.';
+});
+
+// Kétlépéses beváltás, hogy véletlenül ne lehessen elhasználni
+redeem.addEventListener('click', () => {
+  if (!redeem.dataset.sure) {
+    redeem.dataset.sure = '1';
+    redeem.textContent = 'Biztos? Koppints újra';
+    setTimeout(() => { delete redeem.dataset.sure; if (coupon && !coupon.used) redeem.textContent = 'Beváltás (pincér nyomja meg)'; }, 4000);
+    return;
+  }
+  coupon.used = true;
+  save();
+  showCoupon();
+});
+
+// Mentett kupon visszatöltése (naponta egy játék, lejárat után újra lehet)
+try {
+  const s = JSON.parse(localStorage.getItem(KEY));
+  if (s && (s.day === today() || (!s.used && s.ends > Date.now()))) { coupon = s; showCoupon(); }
+} catch {}
 
 // Pálcika hover érintőképernyőn: koppintásra
 $$('.dish').forEach(d => d.addEventListener('touchstart', () => {

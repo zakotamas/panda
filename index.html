@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Arany Sárkány – Kínai étterem</title>
+<title>Panda étterem – Kínai konyha</title>
 <meta name="description" content="Autentikus kínai ételek, kézzel gyúrt tészták és gőzgombóc.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
@@ -11,13 +11,11 @@
 </head>
 <body>
 
-<!-- Háttérmotívumok: felhők, hullámok, sárkány, koi -->
+<!-- Háttérmotívumok: bambusz, levelek, panda -->
 <div class="bg" aria-hidden="true">
-  <div class="cloud c1">☁️</div><div class="cloud c2">☁️</div><div class="cloud c3">☁️</div>
-  <div class="dragon">🐉</div>
-  <svg class="koi k1" viewBox="0 0 120 50"><path d="M5 25 Q30 5 70 22 Q95 28 115 10 Q108 25 115 40 Q95 22 70 28 Q30 45 5 25Z" fill="#ff7a3d"/><circle cx="14" cy="23" r="2" fill="#fff"/></svg>
-  <svg class="koi k2" viewBox="0 0 120 50"><path d="M5 25 Q30 5 70 22 Q95 28 115 10 Q108 25 115 40 Q95 22 70 28 Q30 45 5 25Z" fill="#f5f0e6"/><circle cx="14" cy="23" r="2" fill="#222"/></svg>
-  <svg class="waves" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0 60 Q150 20 300 60 T600 60 T900 60 T1200 60 V120 H0Z" fill="#c8102e"/></svg>
+  <div class="bamboo b1"></div><div class="bamboo b2"></div><div class="bamboo b3"></div>
+  <div class="leaf f1">🍃</div><div class="leaf f2">🍃</div><div class="leaf f3">🎋</div>
+  <div class="bigpanda">🐼</div>
 </div>
 <div id="spice-layer" aria-hidden="true"></div>
 
@@ -28,7 +26,7 @@
     <span class="lantern" style="--d:2.1s;left:66%">🏮</span>
     <span class="lantern" style="--d:.6s;left:90%">🏮</span>
   </div>
-  <a class="logo" href="#home">金龍 <small>Arany Sárkány</small></a>
+  <a class="logo" href="#home">熊猫 <small>Panda étterem</small></a>
   <button class="burger" aria-label="Menü" aria-expanded="false">☰</button>
   <nav class="nav">
     <a href="#etlap" class="spark">Étlap</a>
@@ -42,7 +40,7 @@
   <section id="home" class="hero">
     <div class="hero-text">
       <p class="eyebrow">Autentikus ízek · 1998 óta</p>
-      <h1>Ahol a tűz és a gőz<br>ízzé válik</h1>
+      <h1>Ahol még a panda is<br>repetát kér</h1>
       <p>Kézzel gyúrt tészták, frissen hajtogatott gőzgombóc, wokban sütve, percek alatt az asztalodra.</p>
       <div class="cta">
         <a href="#etlap" class="btn spark">Étlap megtekintése</a>
@@ -52,6 +50,7 @@
     <div class="hero-visual">
       <div class="flames" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
       <div class="bowl-wrap">
+        <span class="panda" aria-hidden="true"><i></i></span>
         <div class="steam" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
         <img class="bowl" src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=700&q=80" alt="Gőzölgő ramen tál" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'fb',textContent:'🍜'}))">
       </div>
@@ -104,20 +103,40 @@
 
   <section id="ajanlat" class="section offer">
     <h2>Meglepetés neked</h2>
-    <p>Kattints a borítékra!</p>
-    <button class="hongbao" aria-label="Piros boríték megnyitása">
-      <span class="coupon"><b>-15%</b><small>Kód: SARKANY15</small></span>
-      <span class="env"><span class="flap"></span><span class="seal">福</span></span>
+    <p>A borítékot a pandánk őrzi. Etesd meg 15 másodperc alatt, és a tiéd a jutalom!</p>
+    <ul class="tiers">
+      <li><b>5 bambusz</b> ajándék szerencsesüti</li>
+      <li><b>10 bambusz</b> ajándék jázmin tea</li>
+      <li><b>15 bambusz</b> -15% a számládból</li>
+    </ul>
+    <div class="game">
+      <p class="hud"><span>🎋 <b id="score">0</b></span><span>⏱ <b id="time">15</b> mp</span></p>
+      <div class="field">
+        <span class="panda" aria-hidden="true"><i></i></span>
+        <button type="button" class="food" aria-label="Bambusz elkapása" hidden>🎋</button>
+        <button type="button" class="btn start">Etetés indítása</button>
+      </div>
+    </div>
+    <p id="msg" role="status"></p>
+    <button type="button" class="hongbao locked" aria-label="Piros boríték (zárva)">
+      <span class="coupon"><b></b><small></small></span>
+      <span class="env"><span class="flap"></span><span class="seal">🔒</span></span>
     </button>
+    <div id="ticket" hidden>
+      <p class="code"></p>
+      <p class="valid"></p>
+      <p>Mutasd meg ezt a képernyőt a pincérnek fizetés előtt. Egy asztalnál egy kupon váltható be.</p>
+      <button type="button" class="btn redeem">Beváltás (pincér nyomja meg)</button>
+    </div>
+    <p class="fb-link">Tetszett a játék? <a href="https://www.facebook.com/" target="_blank" rel="noopener">Kövess minket Facebookon</a></p>
   </section>
 </main>
 
 <footer id="kapcsolat" class="footer">
-  <svg class="koi k3" viewBox="0 0 120 50" aria-hidden="true"><path d="M5 25 Q30 5 70 22 Q95 28 115 10 Q108 25 115 40 Q95 22 70 28 Q30 45 5 25Z" fill="#ff7a3d"/></svg>
   <h2>Kapcsolat</h2>
   <p>1051 Budapest, Példa utca 8. · +36 1 234 5678</p>
   <p>Nyitva: H–V 11:00–22:00</p>
-  <small>© 2026 Arany Sárkány</small>
+  <small>© 2026 Panda étterem</small>
 </footer>
 
 <script src="script.js"></script>
